@@ -200,6 +200,19 @@ def build_sensor(sensor_type: str, sensor_id: Optional[str] = None, mock: bool =
         return RfWideband(sensor_id, mock=mock)
     if sensor_type == "ina219":
         return BatteryMonitor(sensor_id, mock=mock)
+    if sensor_type == "mock":
+        # Generic mock fallback: use the sensor_id to decide the class.
+        if sensor_id in ("magnetometer",):
+            return Magnetometer(sensor_id, mock=True)
+        if sensor_id in ("rf_narrowband",):
+            return RfNarrowband(sensor_id, mock=True)
+        if sensor_id in ("rf_2_4ghz",):
+            return Rf2_4GHz(sensor_id, mock=True)
+        if sensor_id in ("rf_wideband",):
+            return RfWideband(sensor_id, mock=True)
+        if sensor_id in ("battery",):
+            return BatteryMonitor(sensor_id, mock=True)
+        raise ValueError(f"Cannot map mock sensor_id: {sensor_id}")
     if sensor_type == "magnetometer":
         return Magnetometer(sensor_id, mock=mock)
     if sensor_type == "rf_narrowband":

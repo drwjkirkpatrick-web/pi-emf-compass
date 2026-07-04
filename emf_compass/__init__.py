@@ -10,4 +10,4 @@ NOTE: This is a relative awareness tool, not a calibrated safety or medical inst
 """
 
 __version__ = "0.1.0"
-__all__ = ["config", "sensors", "engine", "prompts", "cli"]
+__all__ = ["config", "sensors", "engine", "prompts", "cli", "dashboard", "server"]
